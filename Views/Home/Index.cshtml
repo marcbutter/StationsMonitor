@@ -1,0 +1,64 @@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <title>Stationsmonitor — Pflegestation 2</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
+    body {
+      font-family: 'Inter', -apple-system, system-ui, sans-serif;
+      background: oklch(0.992 0.002 250);
+      color: oklch(0.20 0.01 250);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    #root { height: 100%; }
+
+    @@keyframes modalIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @@keyframes modalFade {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    *::-webkit-scrollbar { width: 10px; height: 10px; }
+    *::-webkit-scrollbar-thumb {
+      background: rgba(0,0,0,0.15);
+      border-radius: 5px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+    *::-webkit-scrollbar-track { background: transparent; }
+
+    button { font-family: inherit; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- React + Babel from CDN (Babel transpiles JSX in the browser) -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@@babel/standalone/babel.min.js" crossorigin="anonymous"></script>
+
+  <!-- App scripts — load order matters: data → shared → components → app -->
+  <script type="text/babel" src="~/js/data.jsx" data-presets="react"></script>
+  <script type="text/babel" src="~/js/shared.jsx" data-presets="react"></script>
+  <script type="text/babel" src="~/js/tweaks-panel.jsx" data-presets="react"></script>
+  <script type="text/babel" src="~/js/detail-modal.jsx" data-presets="react"></script>
+  <script type="text/babel" src="~/js/variant-grid.jsx" data-presets="react"></script>
+  <script type="text/babel" src="~/js/app.jsx" data-presets="react"></script>
+</body>
+</html>
